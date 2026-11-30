@@ -14,188 +14,138 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <LinearLayout
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
         android:background="#f5f5f4"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/navbar"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/navbar">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
         <include layout="@layout/hero_banner" />
 
-        <!-- Faixa verde com o título da tela -->
-        <TextView
-            android:id="@+id/label_history_title"
+        <!-- Header do Histórico com Título e Botão Adicionar Registro -->
+        <LinearLayout
             android:layout_width="350dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:background="@drawable/bg_banner"
-            android:gravity="center"
-            android:paddingTop="4dp"
-            android:paddingBottom="4dp"
-            android:text="Historico"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <!-- Card com rolagem -->
+            <TextView
+                android:id="@+id/label_history_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_banner"
+                android:gravity="center"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:text="Histórico de Registros"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btn_add_record"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_btn_login"
+                app:backgroundTint="@null"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="+ Novo"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Card Container com a Tabela Paginada de Registros -->
         <LinearLayout
             android:id="@+id/history_card"
             android:layout_width="350dp"
             android:layout_height="0dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
             android:layout_weight="1"
-            android:layout_marginTop="40dp"
-            android:layout_marginBottom="24dp"
             android:background="@drawable/bg_totals_card"
             android:orientation="vertical"
-            android:padding="8dp">
+            android:padding="12dp">
 
-            <ScrollView
-                android:id="@+id/history_scroll"
+            <!-- Empty State -->
+            <TextView
+                android:id="@+id/txt_empty_history"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:fadeScrollbars="false"
-                android:scrollbarSize="12dp"
-                android:scrollbarStyle="insideInset"
-                android:scrollbarThumbVertical="@drawable/scrollbar_thumb"
-                android:scrollbarTrackVertical="@drawable/scrollbar_track"
-                android:scrollbars="vertical">
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Nenhum registro encontrado."
+                android:textColor="#8A8A80"
+                android:textSize="14sp"
+                android:visibility="gone" />
 
-                <LinearLayout
-                    android:id="@+id/history_content"
-                    android:layout_width="match_parent"
+            <!-- Lista/Tabela de Registros -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycler_view_history"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:scrollbars="vertical"
+                tools:listitem="@layout/item_history_record" />
+
+            <!-- Barra de Controle de Paginação -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_prev_page"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_login_input"
+                    app:backgroundTint="@null"
+                    android:text="Anterior"
+                    android:textAllCaps="false"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txt_page_indicator"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:paddingStart="14dp"
-                    android:paddingEnd="22dp"
-                    android:paddingTop="12dp"
-                    android:paddingBottom="12dp">
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:text="Página 1 de 1"
+                    android:textColor="#000000"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
 
-                    <!-- ===== HOJE ===== -->
-                    <TextView
-                        style="@style/HistoryEntryText"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="HOJE" />
+                <Button
+                    android:id="@+id/btn_next_page"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_login_input"
+                    app:backgroundTint="@null"
+                    android:text="Próximo"
+                    android:textAllCaps="false"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
-                    <!-- Cafés tomados -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:orientation="horizontal">
-                        <TextView style="@style/HistoryEntryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CAFÉS TOMADOS" />
-                        <TextView style="@style/HistoryEntryDots" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
-                        <TextView style="@style/HistoryEntryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="5x" />
-                    </LinearLayout>
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dinheiro ganho" />
-                        <TextView style="@style/HistoryDetailDots" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="R$:12,50" />
-                    </LinearLayout>
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tempo gasto" />
-                        <TextView style="@style/HistoryDetailDots" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="42m 32s" />
-                    </LinearLayout>
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cafeina estimada" />
-                        <TextView style="@style/HistoryDetailDots" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="~475mg" />
-                    </LinearLayout>
-
-                    <!-- Cagadas remuneradas -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="20dp"
-                        android:orientation="horizontal">
-                        <TextView style="@style/HistoryEntryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CAGADAS REMUNERADAS" />
-                        <TextView style="@style/HistoryEntryDots" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
-                        <TextView style="@style/HistoryEntryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2X" />
-                    </LinearLayout>
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dinheiro ganho" />
-                        <TextView style="@style/HistoryDetailDots" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="R$:12,50" />
-                    </LinearLayout>
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tempo gasto" />
-                        <TextView style="@style/HistoryDetailDots" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="42m 32s" />
-                    </LinearLayout>
-
-                    <!-- Conversas -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="20dp"
-                        android:orientation="horizontal">
-                        <TextView style="@style/HistoryEntryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CONVERSAS" />
-                        <TextView style="@style/HistoryEntryDots" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
-                        <TextView style="@style/HistoryEntryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="5x" />
-                    </LinearLayout>
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dinheiro ganho" />
-                        <TextView style="@style/HistoryDetailDots" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="R$:12,50" />
-                    </LinearLayout>
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tempo gasto" />
-                        <TextView style="@style/HistoryDetailDots" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="42m 32s" />
-                    </LinearLayout>
-
-                    <!-- Divisor pontilhado (reaproveitado) -->
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="2dp"
-                        android:layout_marginTop="24dp"
-                        android:layout_marginBottom="24dp"
-                        android:background="@drawable/bg_dashed_line"
-                        android:layerType="software" />
-
-                    <!-- ===== 17 de Agosto, 2026 ===== -->
-                    <TextView
-                        style="@style/HistoryEntryText"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="17 de Agosto, 2026" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:orientation="horizontal">
-                        <TextView style="@style/HistoryEntryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CAFÉS TOMADOS" />
-                        <TextView style="@style/HistoryEntryDots" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
-                        <TextView style="@style/HistoryEntryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2x" />
-                    </LinearLayout>
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dinheiro ganho" />
-                        <TextView style="@style/HistoryDetailDots" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="R$:12,50" />
-                    </LinearLayout>
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tempo gasto" />
-                        <TextView style="@style/HistoryDetailDots" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="42m 32s" />
-                    </LinearLayout>
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cafeina estimada" />
-                        <TextView style="@style/HistoryDetailDots" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
-                        <TextView style="@style/HistoryDetailText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="~475mg" />
-                    </LinearLayout>
-
-                </LinearLayout>
-            </ScrollView>
         </LinearLayout>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
