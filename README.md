@@ -8,6 +8,8 @@
 
 ## Sobre o Projeto
 
+[Guia de estudo do fluxo completo, das telas Android às rotas Javalin e ao MySQL](docs/FLUXO_DO_SISTEMA.md)
+
 O PeiDay é um aplicativo Android desenvolvido em Java para a disciplina de **Programação Orientada a Objetos II**. Ele registra o tempo gasto em pausas durante o expediente, como café, conversa, caminhada ou almoço, e converte esse tempo em valor financeiro estimado a partir do salário informado pelo usuário.
 
 A partir dos registros, o sistema gera estatísticas como o tempo total em pausas, o dinheiro acumulado, a categoria mais frequente e a maior pausa registrada, além de um sistema de conquistas que adiciona gamificação ao uso. Uma pausa de café de cerca de 13 minutos para quem ganha R$ 34,50 por hora, por exemplo, resulta em aproximadamente R$ 7,36.
