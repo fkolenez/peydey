@@ -19,18 +19,25 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#f5f5f4"
+            android:background="@color/canvas"
             android:gravity="center_horizontal"
             android:orientation="vertical"
             android:paddingBottom="32dp">
 
             <!-- LOGO / MARCA -->
             <LinearLayout
-                android:layout_width="350dp"
-                android:layout_height="200dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="16dp"
                 android:layout_marginTop="20dp"
                 android:gravity="center"
                 android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_pause_coin" />
 
                 <TextView
                     android:id="@+id/title_menu"
@@ -38,19 +45,19 @@
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:text="PeyDey"
-                    android:textColor="#4C8C5F"
+                    android:textColor="@color/forest"
                     android:textFontWeight="800"
-                    android:textSize="72sp"
+                    android:textSize="44sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/label_text_menu"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Crie sua conta e comece a controlar seus ganhos."
-                    android:textColor="#000000"
+                    android:text="Crie sua conta para registrar pausas."
+                    android:textColor="@color/ink"
                     android:textSize="16sp"
-                    android:textStyle="bold|italic" />
+                    android:gravity="center" />
             </LinearLayout>
 
             <!-- Campo nome completo -->
@@ -60,7 +67,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:text="Nome completo"
-                android:textColor="#000000"
+                android:textColor="@color/ink"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -74,7 +81,7 @@
                 android:hint="Digite seu nome completo"
                 android:inputType="textPersonName|textCapWords"
                 android:padding="12dp"
-                android:textColor="#000000" />
+                android:textColor="@color/ink" />
 
             <!-- Campo e-mail -->
             <TextView
@@ -82,7 +89,7 @@
                 android:layout_width="280dp"
                 android:layout_height="wrap_content"
                 android:text="E-mail"
-                android:textColor="#000000"
+                android:textColor="@color/ink"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -96,7 +103,7 @@
                 android:hint="Digite seu e-mail"
                 android:inputType="textEmailAddress"
                 android:padding="12dp"
-                android:textColor="#000000" />
+                android:textColor="@color/ink" />
 
             <!-- Campo senha -->
             <TextView
@@ -104,7 +111,7 @@
                 android:layout_width="280dp"
                 android:layout_height="wrap_content"
                 android:text="Senha"
-                android:textColor="#000000"
+                android:textColor="@color/ink"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -118,7 +125,7 @@
                 android:hint="Crie uma senha"
                 android:inputType="textPassword"
                 android:padding="12dp"
-                android:textColor="#000000" />
+                android:textColor="@color/ink" />
 
             <!-- Campo confirmar senha -->
             <TextView
@@ -126,7 +133,7 @@
                 android:layout_width="280dp"
                 android:layout_height="wrap_content"
                 android:text="Confirmar senha"
-                android:textColor="#000000"
+                android:textColor="@color/ink"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -140,7 +147,27 @@
                 android:hint="Repita sua senha"
                 android:inputType="textPassword"
                 android:padding="12dp"
-                android:textColor="#000000" />
+                android:textColor="@color/ink" />
+
+            <EditText
+                android:id="@+id/monthly_salary"
+                android:layout_width="280dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_login_input"
+                android:hint="Salário mensal (opcional)"
+                android:inputType="numberDecimal"
+                android:padding="12dp" />
+
+            <EditText
+                android:id="@+id/monthly_hours"
+                android:layout_width="280dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_login_input"
+                android:hint="Horas por mês (padrão 176)"
+                android:inputType="numberDecimal"
+                android:padding="12dp" />
 
             <!-- Botão "Cadastrar" -->
             <Button
@@ -176,7 +203,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Já tem uma conta? "
-                    android:textColor="#000000"
+                    android:textColor="@color/ink"
                     android:textSize="14sp" />
 
                 <TextView
@@ -184,7 +211,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Entrar"
-                    android:textColor="#4C8C5F"
+                    android:textColor="@color/forest"
                     android:textSize="14sp"
                     android:textStyle="bold" />
             </LinearLayout>

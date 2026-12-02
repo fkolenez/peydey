@@ -4,19 +4,15 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import org.w3c.dom.Text;
 
-public class LoginActivity extends AppCompatActivity {
+public class LoginActivity extends ApiActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,13 +40,12 @@ public class LoginActivity extends AppCompatActivity {
             String username = edit_username.getText().toString().trim();
             String password = edit_password.getText().toString().trim();
 
-            if(username.equals("123") && password.equals("123")){
-                Intent intent = new Intent(this, HomePageActivity.class);
-                intent.setFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
-                startActivity(intent);
-            }else{
-                Toast.makeText(this, "SE FODEU", Toast.LENGTH_SHORT).show();
-            }
+            api.login(username, password, user -> {
+                SessionManager.getInstance(this).createSession(user.id, user.name, user.email,
+                        user.monthlySalary, user.monthlyHours);
+                startActivity(new Intent(this, HomePageActivity.class));
+                finish();
+            }, this::mostrarErro);
         });
     }
 }

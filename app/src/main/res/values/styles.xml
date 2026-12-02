@@ -2,7 +2,7 @@
 <resources>
     <style name="TotalsText">
         <item name="android:fontFamily">monospace</item>
-        <item name="android:textColor">#1A1A1A</item>
+        <item name="android:textColor">@color/ink</item>
         <item name="android:textSize">13sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:maxLines">1</item>
@@ -24,13 +24,13 @@
 
     <style name="HistoryDetailText" parent="TotalsText">
         <item name="android:textSize">10sp</item>
-        <item name="android:textColor">#8A8A87</item>
+        <item name="android:textColor">@color/secondary_ink</item>
         <item name="android:textStyle">normal</item>
     </style>
 
     <style name="HistoryDetailDots" parent="TotalsDots">
         <item name="android:textSize">10sp</item>
-        <item name="android:textColor">#8A8A87</item>
+        <item name="android:textColor">@color/secondary_ink</item>
         <item name="android:textStyle">normal</item>
     </style>
 </resources>

@@ -22,7 +22,8 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        Intent intent =  new Intent(this, LoginActivity.class);
+        Intent intent = new Intent(this, LoginActivity.class);
         startActivity(intent);
+        finish();
     }
 }

@@ -15,18 +15,18 @@ import java.util.List;
 public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.ViewHolder> {
 
     public interface OnRecordActionListener {
-        void onEdit(HistoryRecord record);
-        void onDelete(HistoryRecord record);
+        void onEdit(BreakEntry record);
+        void onDelete(BreakEntry record);
     }
 
-    private List<HistoryRecord> records = new ArrayList<>();
+    private List<BreakEntry> records = new ArrayList<>();
     private final OnRecordActionListener listener;
 
     public HistoryAdapter(OnRecordActionListener listener) {
         this.listener = listener;
     }
 
-    public void setRecords(List<HistoryRecord> newRecords) {
+    public void setRecords(List<BreakEntry> newRecords) {
         this.records = newRecords;
         notifyDataSetChanged();
     }
@@ -41,11 +41,11 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.ViewHold
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-        HistoryRecord record = records.get(position);
+        BreakEntry record = records.get(position);
         holder.txtCategory.setText(record.getCategory());
-        holder.txtDate.setText("• " + record.getDate());
-        holder.txtTime.setText(record.getTimeSpent());
-        holder.txtMoney.setText(record.getFormattedMoney());
+        holder.txtDate.setText("• " + record.getStartedAt().replace('T', ' '));
+        holder.txtTime.setText(record.getFormattedDuration());
+        holder.txtMoney.setText(String.format(java.util.Locale.getDefault(), "R$ %.2f", record.getCalculatedValue()));
 
         holder.btnEdit.setOnClickListener(v -> {
             if (listener != null) {

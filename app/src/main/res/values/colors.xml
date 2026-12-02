@@ -2,4 +2,11 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="canvas">#F7F7F0</color>
+    <color name="ink">#163B32</color>
+    <color name="forest">#195A46</color>
+    <color name="secondary_ink">#52685E</color>
+    <color name="mint">#DAEDDB</color>
+    <color name="lime">#D4EF99</color>
+    <color name="card_edge">#D9E1D5</color>
 </resources>

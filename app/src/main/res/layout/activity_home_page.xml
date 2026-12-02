@@ -29,7 +29,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#f5f5f4"
+            android:background="@color/canvas"
             android:gravity="center_horizontal"
             android:orientation="vertical"
             android:paddingBottom="24dp">
@@ -38,62 +38,77 @@
 
             <LinearLayout
                 android:id="@+id/subcontent_banner"
-                android:layout_width="350dp"
-                android:layout_height="120dp"
-                android:layout_marginTop="20dp"
-                android:background="@drawable/bg_rounded_green"
-                android:orientation="vertical"
-                android:radius="24dp">
+                android:layout_width="match_parent"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_height="wrap_content"
+                android:minHeight="146dp"
+                android:layout_marginTop="22dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="20dp"
+                android:background="@drawable/bg_rounded_green">
 
-                <TextView
-                    android:id="@+id/label_earned_today"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_marginTop="8dp"
-                    android:text="Ganho hoje"
-                    android:textColor="#C0DD97"
-                    android:textFontWeight="900"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/label_amount_earned"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_marginTop="8dp"
-                    android:text="R$: 24,21"
-                    android:textColor="#ffffff"
-                    android:textFontWeight="900"
-                    android:textSize="32sp"
-                    android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/label_earned_today"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:letterSpacing="0.10"
+                        android:text="GANHO DE HOJE"
+                        android:textColor="@color/lime"
+                        android:textSize="12sp"
+                        android:fontFamily="sans-serif-medium" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_marginTop="8dp"
-                    android:text="Baseado no seu valor/hora · R$ 34,50"
-                    android:textColor="#C0DD97"
-                    android:textFontWeight="900"
-                    android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/label_amount_earned"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="—"
+                        android:textColor="@color/white"
+                        android:textSize="36sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/label_hourly_rate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Valor/hora · —"
+                        android:textColor="#D3E7D8"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="66dp"
+                    android:layout_height="66dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_pause_coin" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/categories_main_content"
-                android:layout_width="350dp"
+                android:layout_width="match_parent"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:orientation="vertical"
-                android:radius="24dp">
+                android:clipToPadding="false">
 
                 <TextView
                     android:id="@+id/label_categories"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Categorias"
-                    android:textColor="#000000"
+                    android:text="Registrar pausa"
+                    android:textSize="22sp"
+                    android:textColor="@color/ink"
                     android:textFontWeight="900"
                     android:textStyle="bold" />
 
@@ -105,15 +120,15 @@
                     android:background="@drawable/card_category"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="20dp">
+                    android:padding="14dp">
 
                     <ImageView
                         android:id="@+id/ic_coffe"
-                        android:layout_width="80dp"
-                        android:layout_height="80dp"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
                         android:background="@drawable/bg_category_icon_coffe"
                         android:contentDescription="Café"
-                        android:padding="20dp"
+                        android:padding="12dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_coffee" />
 
@@ -129,7 +144,7 @@
                             android:id="@+id/label_coffe"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="#000000"
+                            android:textColor="@color/ink"
                             android:textSize="16sp"
                             android:textStyle="bold"
                             android:text="Cafés" />
@@ -138,11 +153,10 @@
                             android:id="@+id/label_earned_today_coffe"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:textColor="#8A8A80"
+                            android:layout_marginTop="4dp"
+                            android:textColor="@color/secondary_ink"
                             android:textSize="14sp"
-                            android:textStyle="bold"
-                            android:text="2x Hoje - R$: 10,00" />
+                            android:text="—" />
                     </LinearLayout>
 
                     <!-- Green add button -->
@@ -152,7 +166,7 @@
                         android:layout_height="48dp"
                         android:layout_marginStart="8dp"
                         android:background="@drawable/bg_add_button"
-                        android:contentDescription="Add"
+                        android:contentDescription="Registrar café"
                         android:src="@drawable/ic_add" />
                 </LinearLayout>
                 <!-- fim da div categoria café -->
@@ -166,15 +180,15 @@
                     android:background="@drawable/card_category"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="20dp">
+                    android:padding="14dp">
 
                     <ImageView
                         android:id="@+id/ic_roll"
-                        android:layout_width="80dp"
-                        android:layout_height="80dp"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
                         android:background="@drawable/bg_category_icon_roll"
                         android:contentDescription="Rolo de papel higienico"
-                        android:padding="20dp"
+                        android:padding="12dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_roll" />
 
@@ -190,7 +204,7 @@
                             android:id="@+id/label_pop"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="#000000"
+                            android:textColor="@color/ink"
                             android:textSize="16sp"
                             android:textStyle="bold"
                             android:text="Cagada remunerada" />
@@ -199,11 +213,10 @@
                             android:id="@+id/label_earned_today_pop"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:textColor="#8A8A80"
+                            android:layout_marginTop="4dp"
+                            android:textColor="@color/secondary_ink"
                             android:textSize="14sp"
-                            android:textStyle="bold"
-                            android:text="2x Hoje - R$: 10,00" />
+                            android:text="—" />
                     </LinearLayout>
 
                     <!-- Green add button -->
@@ -213,7 +226,7 @@
                         android:layout_height="48dp"
                         android:layout_marginStart="8dp"
                         android:background="@drawable/bg_add_button"
-                        android:contentDescription="Add"
+                        android:contentDescription="Registrar pausa de banheiro"
                         android:src="@drawable/ic_add" />
                 </LinearLayout>
                 <!-- fim da div cagada remunerada -->
@@ -226,15 +239,15 @@
                     android:background="@drawable/card_category"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="20dp">
+                    android:padding="14dp">
 
                     <ImageView
                         android:id="@+id/ic_chat"
-                        android:layout_width="80dp"
-                        android:layout_height="80dp"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
                         android:background="@drawable/bg_category_icon_chat"
                         android:contentDescription="Balão de conversa"
-                        android:padding="20dp"
+                        android:padding="12dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_chat" />
 
@@ -250,7 +263,7 @@
                             android:id="@+id/label_chat"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="#000000"
+                            android:textColor="@color/ink"
                             android:textSize="16sp"
                             android:textStyle="bold"
                             android:text="Conversinha paralela" />
@@ -259,11 +272,10 @@
                             android:id="@+id/label_earned_today_chat"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:textColor="#8A8A80"
+                            android:layout_marginTop="4dp"
+                            android:textColor="@color/secondary_ink"
                             android:textSize="14sp"
-                            android:textStyle="bold"
-                            android:text="2x Hoje - R$: 10,00" />
+                            android:text="—" />
                     </LinearLayout>
 
                     <!-- Green add button -->
@@ -273,7 +285,7 @@
                         android:layout_height="48dp"
                         android:layout_marginStart="8dp"
                         android:background="@drawable/bg_add_button"
-                        android:contentDescription="Add"
+                        android:contentDescription="Registrar conversa"
                         android:src="@drawable/ic_add" />
                 </LinearLayout>
                 <!-- fim da div conversinha paralela -->

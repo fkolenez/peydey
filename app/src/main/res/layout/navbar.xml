@@ -4,12 +4,13 @@
     android:id="@+id/navbar_container"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#f5f5f4"
+    android:background="@color/white"
+    android:elevation="4dp"
     android:orientation="horizontal"
     android:paddingTop="8dp"
     android:paddingBottom="8dp">
 
-    <!-- INÍCIO (ativo) -->
+    <!-- INÍCIO -->
     <LinearLayout
         android:id="@+id/nav_home"
         android:layout_width="0dp"
@@ -27,18 +28,18 @@
             android:orientation="vertical"
             android:gravity="center"
             android:background="@drawable/bg_nav_item_selected"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
             android:paddingTop="8dp"
             android:paddingBottom="8dp">
 
             <ImageView
                 android:id="@+id/ic_nav_home"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
                 android:src="@drawable/ic_nav_home"
                 android:contentDescription="Início"
-                app:tint="#1A1A1A" />
+                app:tint="@color/forest" />
 
             <TextView
                 android:id="@+id/label_nav_home"
@@ -46,9 +47,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Início"
-                android:textColor="#1A1A1A"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:textColor="@color/forest"
+                android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>
 
@@ -62,26 +62,36 @@
         android:gravity="center"
         android:clickable="true"
         android:focusable="true"
-        android:background="?attr/selectableItemBackground"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp">
+        android:background="?attr/selectableItemBackground">
 
-        <ImageView
-            android:id="@+id/ic_nav_history"
-            android:layout_width="22dp"
-            android:layout_height="22dp"
-            android:src="@drawable/ic_nav_history"
-            android:contentDescription="Histórico"
-            app:tint="#8A8A80" />
-
-        <TextView
-            android:id="@+id/label_nav_history"
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Historico"
-            android:textColor="#8A8A80"
-            android:textSize="12sp" />
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_nav_item_selected"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp">
+
+            <ImageView
+                android:id="@+id/ic_nav_history"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_nav_history"
+                android:contentDescription="Histórico"
+                app:tint="@color/secondary_ink" />
+
+            <TextView
+                android:id="@+id/label_nav_history"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Histórico"
+                android:textColor="@color/secondary_ink"
+                android:textSize="12sp" />
+        </LinearLayout>
     </LinearLayout>
 
     <!-- RANKING -->
@@ -100,11 +110,11 @@
 
         <ImageView
             android:id="@+id/ic_nav_ranking"
-            android:layout_width="22dp"
-            android:layout_height="22dp"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:src="@drawable/ic_nav_ranking"
             android:contentDescription="Ranking"
-            app:tint="#8A8A80" />
+            app:tint="@color/secondary_ink" />
 
         <TextView
             android:id="@+id/label_nav_ranking"
@@ -112,7 +122,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="Ranking"
-            android:textColor="#8A8A80"
+            android:textColor="@color/secondary_ink"
             android:textSize="12sp" />
     </LinearLayout>
 
@@ -132,11 +142,11 @@
 
         <ImageView
             android:id="@+id/ic_nav_achievements"
-            android:layout_width="22dp"
-            android:layout_height="22dp"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:src="@drawable/ic_nav_trophy"
             android:contentDescription="Conquistas"
-            app:tint="#8A8A80" />
+            app:tint="@color/secondary_ink" />
 
         <TextView
             android:id="@+id/label_nav_achievements"
@@ -144,7 +154,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="Conquistas"
-            android:textColor="#8A8A80"
+            android:textColor="@color/secondary_ink"
             android:textSize="12sp" />
     </LinearLayout>
 

@@ -20,7 +20,7 @@
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="#f5f5f4"
+        android:background="@color/canvas"
         android:gravity="center_horizontal"
         android:orientation="vertical"
         app:layout_constraintBottom_toTopOf="@id/navbar"
@@ -30,48 +30,27 @@
 
         <include layout="@layout/hero_banner" />
 
-        <!-- Header do Histórico com Título e Botão Adicionar Registro -->
-        <LinearLayout
-            android:layout_width="350dp"
+        <TextView
+            android:id="@+id/label_history_title"
+            android:layout_width="match_parent"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:id="@+id/label_history_title"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:background="@drawable/bg_banner"
-                android:gravity="center"
-                android:paddingTop="6dp"
-                android:paddingBottom="6dp"
-                android:text="Histórico de Registros"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/btn_add_record"
-                android:layout_width="wrap_content"
-                android:layout_height="38dp"
-                android:layout_marginStart="8dp"
-                android:background="@drawable/bg_btn_login"
-                app:backgroundTint="@null"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
-                android:text="+ Novo"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-        </LinearLayout>
+            android:gravity="start"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:text="Histórico de pausas"
+            android:textColor="@color/ink"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
         <!-- Card Container com a Tabela Paginada de Registros -->
         <LinearLayout
             android:id="@+id/history_card"
-            android:layout_width="350dp"
+            android:layout_width="match_parent"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
             android:layout_height="0dp"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="16dp"
@@ -88,7 +67,7 @@
                 android:layout_weight="1"
                 android:gravity="center"
                 android:text="Nenhum registro encontrado."
-                android:textColor="#8A8A80"
+                android:textColor="@color/secondary_ink"
                 android:textSize="14sp"
                 android:visibility="gone" />
 
@@ -113,7 +92,7 @@
                 <Button
                     android:id="@+id/btn_prev_page"
                     android:layout_width="wrap_content"
-                    android:layout_height="36dp"
+                    android:layout_height="48dp"
                     android:background="@drawable/bg_login_input"
                     app:backgroundTint="@null"
                     android:text="Anterior"
@@ -136,7 +115,7 @@
                 <Button
                     android:id="@+id/btn_next_page"
                     android:layout_width="wrap_content"
-                    android:layout_height="36dp"
+                    android:layout_height="48dp"
                     android:background="@drawable/bg_login_input"
                     app:backgroundTint="@null"
                     android:text="Próximo"

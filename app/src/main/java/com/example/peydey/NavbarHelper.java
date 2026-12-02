@@ -3,7 +3,7 @@ package com.example.peydey;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.res.ColorStateList;
-import android.graphics.Color;
+import android.graphics.Typeface;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -19,7 +19,7 @@ public class NavbarHelper {
 
         for (int i = 0; i < items.length; i++) {
             boolean selecionado = items[i] == selectedId;
-            int cor = Color.parseColor(selecionado ? "#1A1A1A" : "#8A8A80");
+            int cor = activity.getColor(selecionado ? R.color.forest : R.color.secondary_ink);
 
             ImageView icon = activity.findViewById(icons[i]);
             if (icon != null) {
@@ -28,11 +28,13 @@ public class NavbarHelper {
             TextView label = activity.findViewById(labels[i]);
             if (label != null) {
                 label.setTextColor(cor);
+                label.setTypeface(label.getTypeface(), selecionado ? Typeface.BOLD : Typeface.NORMAL);
             }
 
             Class<?> destino = destinos[i];
             android.view.View itemView = activity.findViewById(items[i]);
             if (itemView != null) {
+                itemView.setSelected(selecionado);
                 itemView.setOnClickListener(v -> {
                     if (selecionado) return; // já está nessa tela
                     if (destino == null) return; // tela ainda não existe

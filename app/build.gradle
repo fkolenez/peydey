@@ -8,7 +8,12 @@ android {
         version = release(37)
     }
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     defaultConfig {
+        buildConfigField 'String', 'API_URL', '"' + providers.gradleProperty('peydeyApiUrl').getOrElse('http://10.0.2.2:7070') + '"'
         applicationId "com.example.peydey"
         minSdk 24
         targetSdk 37
@@ -32,6 +37,7 @@ android {
 }
 
 dependencies {
+    implementation libs.volley
     implementation libs.activity.ktx
     implementation libs.appcompat
     implementation libs.constraintlayout
