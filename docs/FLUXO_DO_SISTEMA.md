@@ -12,7 +12,7 @@ Vamos acompanhar essa conta e essa pausa. Os nomes de classes e métodos são os
 | Backend, em [api_main.java](../backend/src/main/java/api/api_main.java) | O Javalin escolhe um *handler*, a função associada ao método HTTP e ao caminho da rota. | De onde o handler lê cada dado — corpo, caminho ou parâmetros de consulta? |
 | Backend, nos pacotes [dao](../backend/src/main/java/dao/) e [model](../backend/src/main/java/model/) | Os *records* de request representam a entrada. As entidades Java validam dados e calculam valores. Os *records* de response definem os campos devolvidos. | O que o cliente fornece e o que o servidor determina? |
 | Backend, em [app_user_Dao.java](../backend/src/main/java/dao/app_user_Dao.java), [break_entry_Dao.java](../backend/src/main/java/dao/break_entry_Dao.java) e [ConnectionFactory.java](../backend/src/main/java/config/ConnectionFactory.java) | As DAOs implementam `CrudDao`. Elas abrem conexões JDBC, executam SQL e transformam linhas em entidades. | Qual tabela é lida ou alterada? Qual ID identifica a linha? |
-| MySQL, definido em [init.sql](../init.sql) | `app_user` guarda contas. `break_entry.user_id` referencia `app_user.id`. Uma conta pode ter várias pausas. | Quais regras continuam valendo dentro do banco? |
+| MySQL, definido na [migration das tabelas](../db/migrations/001_create_tables.sql) | `app_user` guarda contas. `break_entry.user_id` referencia `app_user.id`. Uma conta pode ter várias pausas. | Quais regras continuam valendo dentro do banco? |
 
 O emulador chama a API em `http://10.0.2.2:7070` por padrão. O processo Java do backend abre a conexão com `jdbc:mysql://127.0.0.1:3306/peydey`. O [Docker Compose](../docker-compose.yaml) sobe o MySQL 8.4 e mantém os dados em um volume. O servidor Javalin roda em um processo separado.
 
@@ -52,7 +52,7 @@ O emulador chama a API em `http://10.0.2.2:7070` por padrão. O processo Java do
 3. `passwordEncoder.matches(senha, user.getPasswordHash())` verifica a senha. E-mail desconhecido e senha incorreta geram a mesma resposta `401`, com `{"erro":"E-mail ou senha inválidos"}`. No sucesso, a rota devolve `200 OK` com o mesmo formato de `user_response` do cadastro.
 4. No callback de sucesso, `SessionManager.createSession` salva o ID, o nome, o e-mail, o salário, as horas e o estado de login em `SharedPreferences`. A tela abre `HomePageActivity`. Esse ID identifica o usuário nas próximas chamadas do app. A implementação atual usa sessão local no Android e as rotas mostradas recebem IDs diretamente, sem emitir ou verificar um token de sessão.
 
-**Para experimentar**, crie uma conta pelo app. O usuário inicial de `init.sql` contém o marcador `hash_aqui` no campo de senha. O cadastro pela API produz o hash BCrypt usado pelo login.
+**Para experimentar**, entre com a [conta de exemplo do README](../README.md#4-entrar-com-o-usuário-de-exemplo) ou crie uma conta pelo app. A [migration do usuário de exemplo](../db/migrations/002_demo_user.sql) grava o hash BCrypt usado pelo login.
 
 ## Inserir uma pausa pelo modal
 

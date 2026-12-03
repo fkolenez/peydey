@@ -6,6 +6,74 @@
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![POO II](https://img.shields.io/badge/Disciplina-POO%20II-2E7D32?style=for-the-badge)
 
+## Como executar o projeto
+
+O Android roda no emulador, a API Java roda no computador e o Docker Compose sobe o MySQL e aplica as migrations. Execute os comandos abaixo na raiz do repositório. Você precisa do Git, Docker com Compose v2.20 ou superior, JDK 21 ou superior e Maven 3.9 para a API. Para o app, use o Android Studio com o SDK 37, JDK 25 para o Gradle e um emulador Android.
+
+### 1. Preparar o ambiente
+
+```bash
+git clone https://github.com/fkolenez/peydey.git
+cd peydey
+cp .env.example .env
+```
+
+No Windows, você também pode duplicar `.env.example` como `.env` pelo Explorer. Se já tem um clone, comece na pasta dele. Edite o `.env` para configurar seu ambiente. Em um banco já existente, mantenha a senha que foi usada na criação do volume. [Modelo de configuração](.env.example)
+
+| Variável | Para que serve | Padrão local |
+| --- | --- | --- |
+| `MYSQL_ROOT_PASSWORD` | Senha do MySQL usada pelo Compose e pelo serviço de migrations | `root` |
+| `MYSQL_PORT` | Porta em que o computador acessa o banco | `3306` |
+| `DB_URL` | Endereço JDBC usado pela API | `jdbc:mysql://127.0.0.1:3306/peydey`, acompanha `MYSQL_PORT` |
+| `DB_USER` e `DB_PASSWORD` | Credenciais que a API usa para acessar o MySQL | `root` e o valor de `MYSQL_ROOT_PASSWORD` |
+| `API_PORT` | Porta HTTP em que a API atende o Android | `7070` |
+
+### 2. Subir o banco e aplicar as migrations
+
+Com o Docker em execução, rode:
+
+```bash
+docker compose up -d
+docker compose logs migrate
+docker compose ps -a
+```
+
+Na primeira execução, o serviço `migrate` aguarda o MySQL ficar pronto, cria as tabelas `app_user` e `break_entry` e insere o usuário de exemplo. Ao ver **Migrations concluídas**, pode iniciar a API. O serviço `migrate` termina com código 0 e o serviço `db` continua em execução. [Criação das tabelas](db/migrations/001_create_tables.sql) · [Criação do usuário de exemplo](db/migrations/002_demo_user.sql)
+
+O histórico fica em `schema_migrations`. Em volumes criados por versões anteriores do PeyDey, o mesmo comando reconhece as tabelas existentes e acrescenta a conta de exemplo. Para parar o ambiente e manter os dados no volume, use `docker compose down`.
+
+### 3. Iniciar a API
+
+No macOS ou Linux, exporte as variáveis do `.env` no terminal que executará o Maven. O Compose lê o arquivo automaticamente. O processo Java recebe os valores pelo ambiente do terminal.
+
+```bash
+set -a
+. ./.env
+set +a
+mvn -f backend/pom.xml compile spring-boot:run
+```
+
+Deixe esse terminal aberto. No navegador do computador, abra `http://127.0.0.1:7070/`. Com a API pronta, o JSON contém `"status":"online"`. Se alterou `API_PORT`, use a porta escolhida.
+
+Pelo IntelliJ, inclusive no Windows, abra `backend/pom.xml` como projeto Maven, configure `DB_URL`, `DB_USER`, `DB_PASSWORD` e `API_PORT` em **Run → Edit Configurations → Environment variables** com os valores finais do seu ambiente, e execute o método `main`. [Ponto de entrada da API](backend/src/main/java/api/api_main.java)
+
+### 4. Entrar com o usuário de exemplo
+
+Abra a raiz do projeto no Android Studio, aguarde a sincronização do Gradle, selecione o módulo **app** e um emulador e clique em **Run** na variante `debug`. Na tela de login, entre com a conta criada pela migration:
+
+| Campo no app | Valor |
+| --- | --- |
+| E-mail | `demo@peydey.test` |
+| Senha | `PeyDey123!` |
+
+A conta tem salário mensal de **R$ 3.520,00** e carga de **176 horas**. Para conferir a integração, registre uma pausa de **Café** com **6 minutos**. Ao aparecer **Pausa registrada**, abra o **Histórico**. A pausa deve aparecer com valor de **R$ 2,00**.
+
+### Se o app mostrar “Falha de conexão com a API”
+
+- No computador, confirme que `http://127.0.0.1:7070/` responde. Se o login der erro de banco, confira `docker compose ps -a`, `docker compose logs migrate` e as credenciais usadas pela API.
+- No navegador do emulador, abra `http://10.0.2.2:7070/`. Esse é o endereço padrão para chegar à API do computador. Se o Android solicitar acesso à rede local, autorize.
+- Em um celular físico na mesma rede Wi-Fi, use o IP do computador. Configure, por exemplo, `peydeyApiUrl=http://192.168.1.10:7070` no arquivo `~/.gradle/gradle.properties` e reinstale o app de debug. Se mudou a porta da API, ajuste essa propriedade também para o emulador. [Configuração do app](app/build.gradle)
+
 ## Sobre o Projeto
 
 [Guia de estudo do fluxo completo, das telas Android às rotas Javalin e ao MySQL](docs/FLUXO_DO_SISTEMA.md)
@@ -59,8 +127,9 @@ PeyDey/
 │       ├── config/ConnectionFactory.java  # Conexão com o MySQL
 │       ├── dao/                           # Consultas e gravações SQL
 │       └── model/                         # Usuários, categorias e pausas
-├── docker-compose.yaml                    # Serviço MySQL
-├── init.sql                               # Tabelas do projeto
+├── .env.example                           # Modelo de configuração local
+├── docker-compose.yaml                    # Serviços db e migrate
+├── db/migrations/                         # Scripts SQL aplicados em ordem
 ├── docs/PROJECT_STANDARDS.md              # Padrões de código
 ├── build.gradle                           # Configuração de build da raiz
 ├── settings.gradle                        # Configurações do Gradle e inclusão do módulo :app
@@ -119,41 +188,6 @@ PeyDey/
             └── java/com/example/peydey/
                 └── ExampleInstrumentedTest.java
 ```
-
-## Instalação e Execução
-
-### Pré-requisitos
-
-- Android Studio com o SDK Android 37 e o JDK 25 para o Gradle
-- JDK 21 ou superior e Maven 3.9 para a API
-- Docker com Docker Compose para o MySQL
-- Emulador Android ou dispositivo físico com depuração USB ativada
-- Git
-
-### Executando o projeto
-
-O app, a API e o esquema do banco estão neste repositório. Em um terminal, execute:
-
-```bash
-git clone https://github.com/fkolenez/peydey.git
-cd peydey
-docker compose up -d --wait
-mvn -f backend/pom.xml compile spring-boot:run
-```
-
-Deixe o servidor em execução. A rota `http://127.0.0.1:7070/` deve responder com `"status":"online"`. Se preferir usar o IntelliJ, abra [backend/pom.xml](backend/pom.xml) como projeto Maven e execute o método `main` em [api_main.java](backend/src/main/java/api/api_main.java).
-
-Abra a raiz do repositório no Android Studio e execute o módulo `app` no emulador em modo debug. Cadastre uma conta, entre e registre uma pausa na tela Início. Ela aparecerá no Histórico. O emulador acessa o servidor em `http://10.0.2.2:7070`.
-
-Se configurar uma senha própria para o MySQL com `MYSQL_ROOT_PASSWORD`, use a mesma senha na variável `DB_PASSWORD` ao iniciar a API.
-
-### Se aparecer “Falha de conexão com a API”
-
-1. Na raiz do projeto Android, execute `docker compose up -d --wait` para iniciar o MySQL. Use `docker compose ps` para conferir se o serviço `db` aparece como `healthy`.
-2. Na mesma raiz, execute `mvn -f backend/pom.xml compile spring-boot:run` e confira a saída do servidor no terminal.
-3. No computador, abra `http://127.0.0.1:7070/`. A API deve retornar um JSON com `"status":"online"`. No navegador do emulador Android Studio, a mesma rota fica em `http://10.0.2.2:7070/`.
-
-O endereço usado pelo app é definido em [app/build.gradle](app/build.gradle). Para testar em um celular físico na mesma rede Wi-Fi, configure `peydeyApiUrl=http://IP_DO_COMPUTADOR:7070` no `gradle.properties` local do usuário, substitua o IP e reinstale a versão de debug.
 
 ## Telas
 

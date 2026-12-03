@@ -20,7 +20,3 @@ CREATE TABLE IF NOT EXISTS break_entry (
     FOREIGN KEY (user_id) REFERENCES app_user(id) ON DELETE CASCADE,
     INDEX idx_break_user_date (user_id, started_at)
 ) ENGINE=InnoDB;
-
-INSERT INTO app_user (name, email, password_hash, monthly_salary, monthly_hours)
-SELECT 'Flávio Kolenez', 'flavio@email.com', 'hash_aqui', 3520.00, 176
-WHERE NOT EXISTS (SELECT 1 FROM app_user WHERE email = 'flavio@email.com');
