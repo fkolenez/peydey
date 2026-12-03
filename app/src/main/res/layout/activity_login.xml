@@ -56,7 +56,7 @@
                     android:id="@+id/label_text_menu"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Entre para acompanhar suas pausas."
+                    android:text="Porque em ambos os casos é um alívio!"
                     android:textColor="@color/ink"
                     android:textSize="16sp"
                     android:gravity="center" />
