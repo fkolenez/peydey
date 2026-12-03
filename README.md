@@ -27,7 +27,7 @@ O objetivo acadêmico é aplicar os conceitos de orientação a objetos em um si
 - Dashboard com totais, médias e maiores marcas
 - Sistema de conquistas desbloqueáveis
 - Validação de entradas (salário, carga horária, datas e nomes)
-- Persistência local: os dados continuam salvos após fechar o aplicativo
+- Persistência de usuários e pausas no MySQL
 - Tema claro e escuro
 
 ## Tecnologias Utilizadas
@@ -46,14 +46,22 @@ O objetivo acadêmico é aplicar os conceitos de orientação a objetos em um si
 
 ### Persistência
 
-- Armazenamento local no dispositivo, com formato definido conforme a evolução do projeto (JSON, CSV ou SQLite)
-- Interface de repositório que permite trocar a implementação sem alterar o restante do sistema
+- O Android envia requisições HTTP à API Java/Javalin. O backend usa JDBC para gravar e consultar os dados no MySQL 8.4.
 
 ## Estrutura do Projeto
 
 ```text
 PeyDey/
-├── PROJECT_STANDARDS.md                   # Documentação de padrões de código do projeto
+├── backend/
+│   ├── pom.xml                            # Build Maven do servidor
+│   └── src/main/java/
+│       ├── api/api_main.java              # Ponto de entrada e rotas HTTP
+│       ├── config/ConnectionFactory.java  # Conexão com o MySQL
+│       ├── dao/                           # Consultas e gravações SQL
+│       └── model/                         # Usuários, categorias e pausas
+├── docker-compose.yaml                    # Serviço MySQL
+├── init.sql                               # Tabelas do projeto
+├── docs/PROJECT_STANDARDS.md              # Padrões de código
 ├── build.gradle                           # Configuração de build da raiz
 ├── settings.gradle                        # Configurações do Gradle e inclusão do módulo :app
 ├── gradle.properties                      # Propriedades do Gradle
@@ -116,24 +124,36 @@ PeyDey/
 
 ### Pré-requisitos
 
-- Android Studio (versão recente) com o Android SDK instalado
-- JDK 17 ou superior
+- Android Studio com o SDK Android 37 e o JDK 25 para o Gradle
+- JDK 21 ou superior e Maven 3.9 para a API
+- Docker com Docker Compose para o MySQL
 - Emulador Android ou dispositivo físico com depuração USB ativada
 - Git
 
 ### Executando o projeto
 
-```bash
-git clone https://github.com/SEU_USUARIO/PeiDay.git
-cd PeiDay
-```
-
-Abra a pasta no Android Studio, aguarde a sincronização do Gradle e execute o módulo `app` em um emulador ou dispositivo. Também é possível compilar e instalar pela linha de comando:
+O app, a API e o esquema do banco estão neste repositório. Em um terminal, execute:
 
 ```bash
-./gradlew assembleDebug
-./gradlew installDebug
+git clone https://github.com/fkolenez/peydey.git
+cd peydey
+docker compose up -d --wait
+mvn -f backend/pom.xml compile spring-boot:run
 ```
+
+Deixe o servidor em execução. A rota `http://127.0.0.1:7070/` deve responder com `"status":"online"`. Se preferir usar o IntelliJ, abra [backend/pom.xml](backend/pom.xml) como projeto Maven e execute o método `main` em [api_main.java](backend/src/main/java/api/api_main.java).
+
+Abra a raiz do repositório no Android Studio e execute o módulo `app` no emulador em modo debug. Cadastre uma conta, entre e registre uma pausa na tela Início. Ela aparecerá no Histórico. O emulador acessa o servidor em `http://10.0.2.2:7070`.
+
+Se configurar uma senha própria para o MySQL com `MYSQL_ROOT_PASSWORD`, use a mesma senha na variável `DB_PASSWORD` ao iniciar a API.
+
+### Se aparecer “Falha de conexão com a API”
+
+1. Na raiz do projeto Android, execute `docker compose up -d --wait` para iniciar o MySQL. Use `docker compose ps` para conferir se o serviço `db` aparece como `healthy`.
+2. Na mesma raiz, execute `mvn -f backend/pom.xml compile spring-boot:run` e confira a saída do servidor no terminal.
+3. No computador, abra `http://127.0.0.1:7070/`. A API deve retornar um JSON com `"status":"online"`. No navegador do emulador Android Studio, a mesma rota fica em `http://10.0.2.2:7070/`.
+
+O endereço usado pelo app é definido em [app/build.gradle](app/build.gradle). Para testar em um celular físico na mesma rede Wi-Fi, configure `peydeyApiUrl=http://IP_DO_COMPUTADOR:7070` no `gradle.properties` local do usuário, substitua o IP e reinstale a versão de debug.
 
 ## Telas
 
@@ -178,18 +198,18 @@ O usuário também pode criar categorias personalizadas. Categorias inativas dei
 | Interface | Repositórios diferentes seguem o mesmo contrato |
 | Tratamento de exceções | Validação de salário, carga horária e datas |
 | Coleções | Listas de registros, categorias e conquistas |
-| Persistência | Histórico salvo localmente no dispositivo |
+| Persistência | Histórico salvo na tabela `break_entry` do MySQL |
 
 ## Escopo
 
-O projeto cobre cadastro local de usuário, cálculos financeiros, categorias, registro de pausas, histórico, dashboard, conquistas básicas, persistência local e interface Android. Ficam fora do escopo autenticação online, ranking entre empresas, API pública, integrações com Slack, Teams ou smartwatch, backend separado e deploy em nuvem.
+O projeto reúne a interface Android, a API de cadastro e login, os cálculos de remuneração e a persistência de usuários e pausas no MySQL. A execução descrita acima usa o servidor e o banco locais.
 
 ## Roadmap
 
 - [x] Definição do escopo e da modelagem
 - [x] Protótipo das telas
-- [ ] Classes de domínio e cálculos de remuneração
-- [ ] Persistência de perfil, categorias e registros
+- [x] Classes de domínio e cálculos de remuneração
+- [x] Persistência de usuários e pausas no MySQL
 - [ ] Telas Android (login, início, histórico, ranking, conquistas e perfil)
 - [ ] Dashboard e conquistas
 - [ ] Apresentação final
